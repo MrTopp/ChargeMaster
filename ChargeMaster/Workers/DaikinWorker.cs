@@ -130,7 +130,8 @@ public class DaikinWorker(
                 < -15 => temp + 6,
                 < -10 => temp + 4,
                 < -5 => temp + 2,
-                < 2 => temp + 1,
+                < -2 => temp + 1,
+                > 5 => temp - 1,
                 _ => temp
             };
         }
@@ -201,7 +202,7 @@ public class DaikinWorker(
             var todaysPrices
                 = await electricityPriceService.GetPricesForDateAsync(DateOnly.FromDateTime(nu));
             var expensiveHours = todaysPrices.OrderByDescending(p => p.SekPerKwh)
-                .Where(p => p.SekPerKwh >= 1.0m)
+                .Where(p => p.SekPerKwh >= 1.5m)
                 .Take(20).ToList();
             _cachedPrices = (DateOnly.FromDateTime(nu), expensiveHours);
         }
